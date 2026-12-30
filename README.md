@@ -88,7 +88,7 @@ Here is an example of configuration:
 
 ```json
 {
-  "role": "interpreter",
+  "role": "webapp3-plugin-interpretation",
   "reusePin": true,
   "interpreter": {
     "allowChangeDirection": false
@@ -176,8 +176,8 @@ disable the slider.
 
 ### Configuration requirements starting from Infinity v37
 
-The `id` of the plugin in the manifest should be `interpretation` to support the
-new Widget concept.
+The `id` of the plugin in the manifest should be `webapp3-plugin-interpretation`
+to support the new Widget concept.
 
 In addition, because of the tightened security in v37,
 `"sandboxValues": ["allow-same-origin"]` needs to be added to the plugin config
@@ -193,7 +193,7 @@ Your manifest will now look something like the following.
   ...
   "plugins": [
     {
-    	"id": "interpretation",
+    	"id": "webapp3-plugin-interpretation",
     	"src": "...",
       "sandboxValues": ["allow-same-origin"]
     }
