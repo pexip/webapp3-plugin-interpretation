@@ -10,11 +10,13 @@
     width: calc(100% - var(--box-compact-spacing) * 2);
     display: flex;
     align-items: center;
+    gap: 0.5em;
 
     .DraggableButton {
       background-color: transparent;
       border: 0;
       cursor: grab;
+      padding: 0;
     }
 
     .Title {
