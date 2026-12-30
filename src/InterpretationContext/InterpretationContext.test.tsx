@@ -13,30 +13,30 @@ import { config } from '../config'
 import { Role } from '../types/Role'
 import { logger } from '../logger'
 import { setMainConferenceAlias } from '../conference'
+import { beforeAll, beforeEach, describe, expect, it, vi } from 'vitest'
 
-// eslint-disable-next-line @typescript-eslint/no-require-imports -- we need to require the mediaDevices polyfill
-require('../__mocks__/mediaDevices')
+import '../__mocks__/mediaDevices'
 
-jest.mock('pino', () => ({
+vi.mock('pino', () => ({
   __esModule: true,
   default: () => ({
-    info: jest.fn(),
-    error: jest.fn(),
-    debug: jest.fn(),
-    trace: jest.fn(),
-    fatal: jest.fn()
+    info: vi.fn(),
+    error: vi.fn(),
+    debug: vi.fn(),
+    trace: vi.fn(),
+    fatal: vi.fn()
   })
 }))
 
-const pauseStub = jest
+const pauseStub = vi
   .spyOn(window.HTMLMediaElement.prototype, 'pause')
   .mockImplementation(() => undefined)
 
-const volumeStub = jest
+const volumeStub = vi
   .spyOn(window.HTMLMediaElement.prototype, 'volume', 'set')
   .mockImplementation(() => undefined)
 
-jest.mock('../config', () => {
+vi.mock('../config', () => {
   const mainFloorVolume = 80
   return {
     config: {
@@ -47,12 +47,12 @@ jest.mock('../config', () => {
 })
 
 let mockUser = {}
-jest.mock('../user', () => ({
+vi.mock('../user', () => ({
   getUser: () => mockUser
 }))
 
-const mockSetButtonActive = jest.fn()
-jest.mock('../button', () => ({
+const mockSetButtonActive = vi.fn()
+vi.mock('../button', () => ({
   setButtonActive: (active: boolean) => {
     mockSetButtonActive(active)
   }
@@ -68,13 +68,13 @@ const spanish: Language = {
   name: 'spanish'
 }
 
-const mockMainRoomGetMediaConstraints = jest.fn()
-const mockMainRoomSetMute = jest.fn()
-const mockMainRoomIsMuted = jest.fn()
-const mockMainRoomDisableMute = jest.fn()
-const mockMainRoomSetVolume = jest.fn()
-const mockMainRoomRefreshVolume = jest.fn()
-jest.mock('../main-room', () => ({
+const mockMainRoomGetMediaConstraints = vi.fn()
+const mockMainRoomSetMute = vi.fn()
+const mockMainRoomIsMuted = vi.fn()
+const mockMainRoomDisableMute = vi.fn()
+const mockMainRoomSetVolume = vi.fn()
+const mockMainRoomRefreshVolume = vi.fn()
+vi.mock('../main-room', () => ({
   MainRoom: {
     getMediaConstraints: () => mockMainRoomGetMediaConstraints() as unknown,
     setMute: (muted: boolean) => {
@@ -93,66 +93,60 @@ jest.mock('../main-room', () => ({
   }
 }))
 
-const mockInfinityCall = jest.fn()
-const mockInfinityMute = jest.fn()
-const mockInfinitySetStream = jest.fn()
-const mockInfinityDisconnect = jest.fn()
+const mockInfinityCall = vi.fn()
+const mockInfinityMute = vi.fn()
+const mockInfinitySetStream = vi.fn()
+const mockInfinityDisconnect = vi.fn()
 
 let protectedByPin = false
 let onAuthenticatedWithConferenceCallback: () => void = () => undefined
-jest.mock(
-  '@pexip/infinity',
-  () => {
-    const AudioSend = 2
-    const AudioRecv = 4
-    const AudioSendRecv = 6
-    return {
-      ClientCallType: {
-        AudioSend,
-        AudioRecv,
-        AudioSendRecv
+vi.mock('@pexip/infinity', () => {
+  const AudioSend = 2
+  const AudioRecv = 4
+  const AudioSendRecv = 6
+  return {
+    ClientCallType: {
+      AudioSend,
+      AudioRecv,
+      AudioSendRecv
+    },
+    createInfinityClientSignals: vi.fn(() => ({
+      onAuthenticatedWithConference: {
+        add: vi.fn((callback) => {
+          // eslint-disable-next-line @typescript-eslint/no-unsafe-assignment -- no-unsafe-argument
+          onAuthenticatedWithConferenceCallback = callback
+        })
       },
-      createInfinityClientSignals: jest.fn(() => ({
-        onAuthenticatedWithConference: {
-          add: jest.fn((callback) => {
-            // eslint-disable-next-line @typescript-eslint/no-unsafe-assignment -- no-unsafe-argument
-            onAuthenticatedWithConferenceCallback = callback
-          })
-        },
-        onError: { add: jest.fn() },
-        onPinRequired: { add: jest.fn() },
-        onDisconnected: { add: jest.fn() }
-      })),
-      createCallSignals: jest.fn(() => ({
-        onRemoteStream: { add: jest.fn() }
-      })),
-      createInfinityClient: jest.fn(() => ({
-        call: (params: unknown) => {
-          mockInfinityCall(params)
-          if (!protectedByPin) {
-            onAuthenticatedWithConferenceCallback()
-          }
-        },
-        mute: (params: unknown) => {
-          mockInfinityMute(params)
-        },
-        setStream: (params: unknown) => {
-          mockInfinitySetStream(params)
-        },
-        disconnect: (params: unknown) => {
-          mockInfinityDisconnect(params)
+      onError: { add: vi.fn() },
+      onPinRequired: { add: vi.fn() },
+      onDisconnected: { add: vi.fn() }
+    })),
+    createCallSignals: vi.fn(() => ({
+      onRemoteStream: { add: vi.fn() }
+    })),
+    createInfinityClient: vi.fn(() => ({
+      call: (params: unknown) => {
+        mockInfinityCall(params)
+        if (!protectedByPin) {
+          onAuthenticatedWithConferenceCallback()
         }
-      }))
-    }
-  },
-  { virtual: true }
-)
+      },
+      mute: (params: unknown) => {
+        mockInfinityMute(params)
+      },
+      setStream: (params: unknown) => {
+        mockInfinitySetStream(params)
+      },
+      disconnect: (params: unknown) => {
+        mockInfinityDisconnect(params)
+      }
+    }))
+  }
+})
 
 const mockHashBase = '01234567890123456789'
-jest.mock('../utils', () => {
-  // eslint-disable-next-line @typescript-eslint/no-unsafe-assignment -- we need to get the actual utils to keep the other functions unchanged
-  const originalUtils = jest.requireActual('../utils')
-  // eslint-disable-next-line @typescript-eslint/no-unsafe-return -- we need to return the mock implementation of pexHash
+vi.mock('../utils', async (importOriginal) => {
+  const originalUtils = await importOriginal<typeof import('../utils')>()
   return {
     ...originalUtils,
     pexHash: async (input: string): Promise<string> =>
@@ -803,13 +797,19 @@ describe('InterpretationContext', () => {
 
     describe('MainRoomToInterpretation', () => {
       it('should change the direction to "MainRoomToInterpretation"', async () => {
+        const button = screen.getByTestId('changeDirection')
+        fireEvent.click(button)
         await waitFor(() => {
-          const button = screen.getByTestId('changeDirection')
-          fireEvent.click(button)
-          fireEvent.click(button)
+          expect(screen.getByTestId('direction').innerHTML).toBe(
+            Direction.InterpretationToMainRoom
+          )
         })
-        const language = screen.getByTestId('direction')
-        expect(language.innerHTML).toBe(Direction.MainRoomToInterpretation)
+        fireEvent.click(button)
+        await waitFor(() => {
+          expect(screen.getByTestId('direction').innerHTML).toBe(
+            Direction.MainRoomToInterpretation
+          )
+        })
       })
 
       it('should mute the main room', async () => {

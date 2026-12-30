@@ -1,41 +1,42 @@
 import React, { type ReactElement } from 'react'
 import { render, screen } from '@testing-library/react'
+import { describe, expect, it, vi } from 'vitest'
 import { App } from './App'
 
-jest.mock('@pexip/plugin-api', () => ({
-  registerPlugin: jest.fn()
+vi.mock('@pexip/plugin-api', () => ({
+  registerPlugin: vi.fn()
 }))
 
-jest.mock('@pexip/components', () => ({
+vi.mock('@pexip/components', () => ({
   ThemeProvider: (props: { children: ReactElement }) => (
     <div data-testid="App">{props.children}</div>
   )
 }))
 
-jest.mock('./Widget/Widget', () => ({
+vi.mock('./Widget/Widget', () => ({
   Widget: () => <div data-testid="Widget"></div>
 }))
 
-jest.mock('./button', () => ({
-  initializeButton: jest.fn(),
-  refreshContextButton: jest.fn(),
-  setButtonActive: jest.fn(async () => {
+vi.mock('./button', () => ({
+  initializeButton: vi.fn(),
+  refreshContextButton: vi.fn(),
+  setButtonActive: vi.fn(async () => {
     await Promise.resolve()
   })
 }))
 
-jest.mock('./events', () => ({
-  initializeEvents: jest.fn(),
-  refreshContextEvents: jest.fn()
+vi.mock('./events', () => ({
+  initializeEvents: vi.fn(),
+  refreshContextEvents: vi.fn()
 }))
 
-jest.mock('./config', () => ({
-  config: jest.fn()
+vi.mock('./config', () => ({
+  config: vi.fn()
 }))
 
 let mockConnected = false
 let mockMinimized = false
-jest.mock('./InterpretationContext/InterpretationContext', () => ({
+vi.mock('./InterpretationContext/InterpretationContext', () => ({
   useInterpretationContext: () => ({
     state: {
       connected: mockConnected,

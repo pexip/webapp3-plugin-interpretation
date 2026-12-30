@@ -1,5 +1,6 @@
 import { execSync } from 'node:child_process'
-import { defineConfig, loadEnv } from 'vite'
+import { loadEnv } from 'vite'
+import { defineConfig } from 'vitest/config'
 import mkcert from 'vite-plugin-mkcert'
 import pkg from './package.json' with { type: 'json' }
 
@@ -168,6 +169,10 @@ export default defineConfig(({ mode }) => {
 
   return {
     base: './',
+    test: {
+      environment: 'jsdom',
+      setupFiles: ['./src/testSetup.ts']
+    },
     build: {
       target: 'esnext'
     },

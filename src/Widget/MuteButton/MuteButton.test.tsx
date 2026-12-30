@@ -1,8 +1,9 @@
 import React from 'react'
 import { MuteButton } from './MuteButton'
 import { fireEvent, render, screen } from '@testing-library/react'
+import { beforeEach, describe, expect, it, vi } from 'vitest'
 
-jest.mock('@pexip/components', () => ({
+vi.mock('@pexip/components', () => ({
   Button: (props: object) => <button {...props}></button>,
   Icon: (props: { source: string }) => <span>{props.source}</span>,
   IconTypes: {
@@ -14,8 +15,8 @@ jest.mock('@pexip/components', () => ({
 const CALLED_ONCE = 1
 
 let mockMuted = false
-const mockChangeMute = jest.fn()
-jest.mock('../../InterpretationContext/InterpretationContext', () => ({
+const mockChangeMute = vi.fn()
+vi.mock('../../InterpretationContext/InterpretationContext', () => ({
   useInterpretationContext: () => ({
     changeMute: async (muted: boolean) =>
       (await mockChangeMute(muted)) as unknown,
