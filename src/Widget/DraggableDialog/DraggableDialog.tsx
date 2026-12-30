@@ -1,12 +1,25 @@
-import React, { useEffect, useRef } from 'react'
+import React, { useRef } from 'react'
 import { Box, BoxHeader, Icon, IconTypes, Tooltip } from '@pexip/components'
-import { moveIFrame, toggleIFramePointerEvents } from '../../iframe'
+import { getIFramePosition, moveIFrame } from '../../iframe'
 import { showDisconnectPrompt } from '../../prompts'
 import { useInterpretationContext } from '../../InterpretationContext/InterpretationContext'
 import { logger } from '../../logger'
 import { useTranslation } from 'react-i18next'
 
 import './DraggableDialog.scss'
+
+const PRIMARY_BUTTON = 0
+const PRIMARY_BUTTON_PRESSED = 1
+
+interface DragStart {
+  left: number
+  top: number
+  clientX: number
+  clientY: number
+  screenX: number
+  screenY: number
+  scale?: number
+}
 
 interface DraggableDialogProps {
   title: string
@@ -20,42 +33,61 @@ export const DraggableDialog = (
 
   const { t } = useTranslation()
 
-  const refDragButton = useRef<HTMLButtonElement>(null)
+  const dragStart = useRef<DragStart>(null)
 
-  useEffect(() => {
-    let dragging = false
+  // While a mouse button is held, the browser sends the events to the iframe
+  // where the press started, even outside its bounds, and not to the parent.
+  const startDragging = (
+    event: React.PointerEvent<HTMLButtonElement>
+  ): void => {
+    // Only the primary button can start a drag operation
+    if (event.button !== PRIMARY_BUTTON) return
+    const { clientX, clientY, screenX, screenY } = event
+    event.currentTarget.setPointerCapture(event.pointerId)
+    dragStart.current = {
+      ...getIFramePosition(),
+      clientX,
+      clientY,
+      screenX,
+      screenY
+    }
+  }
 
-    const handleMove = (event: MouseEvent): void => {
-      if (dragging) {
-        moveIFrame(event.pageX, event.pageY)
-      }
+  // Use screen coordinates because the client ones are relative to the iframe
+  // that is being moved, so they make it shake if they lag behind it.
+  const drag = (event: React.PointerEvent<HTMLButtonElement>): void => {
+    const { current: start } = dragStart
+    if (
+      start === null ||
+      event.buttons !== PRIMARY_BUTTON_PRESSED ||
+      !event.currentTarget.hasPointerCapture(event.pointerId)
+    ) {
+      return
     }
-
-    if (refDragButton.current !== null) {
-      refDragButton.current.addEventListener('mousedown', (e) => {
-        dragging = true
-        toggleIFramePointerEvents(false)
-        e.preventDefault()
-        parent.document.body.addEventListener(
-          'mouseup',
-          () => {
-            dragging = false
-            toggleIFramePointerEvents(true)
-          },
-          { once: true }
-        )
-      })
-      parent.document.addEventListener('mousemove', handleMove)
+    const x = event.screenX - start.screenX
+    const y = event.screenY - start.screenY
+    if (start.scale === undefined) {
+      // Some browsers don't apply the page zoom to the screen coordinates. The
+      // iframe hasn't moved yet, so both distances are comparable.
+      const screenDistance = Math.hypot(x, y)
+      const clientDistance = Math.hypot(
+        event.clientX - start.clientX,
+        event.clientY - start.clientY
+      )
+      if (screenDistance === 0 || clientDistance === 0) return
+      start.scale = screenDistance / clientDistance
     }
-    return () => {
-      parent.document.removeEventListener('mousemove', handleMove)
-    }
-  }, [refDragButton])
+    moveIFrame(start.left + x / start.scale, start.top + y / start.scale)
+  }
 
   return (
     <Box className="DraggableDialog">
       <BoxHeader className="Header">
-        <button className="DraggableButton" ref={refDragButton}>
+        <button
+          className="DraggableButton"
+          onPointerDown={startDragging}
+          onPointerMove={drag}
+        >
           <Icon source={IconTypes.IconDraggable} />
         </button>
 

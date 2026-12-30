@@ -34,32 +34,21 @@ export const initializeIFrame = (): void => {
   resize()
 }
 
-export const toggleIFramePointerEvents = (enable: boolean): void => {
+export const getIFramePosition = (): { left: number; top: number } => {
   const pluginIFrame = getIFrame()
-  if (pluginIFrame !== undefined) {
-    const { style } = pluginIFrame
-    if (enable) {
-      style.pointerEvents = 'inherit'
-      parent.document.body.style.cursor = 'inherit'
-    } else {
-      style.pointerEvents = 'none'
-      parent.document.body.style.cursor = 'grabbing'
-    }
+  if (pluginIFrame === undefined) {
+    throw new PluginError('Plugin iframe not found')
   }
+  const { offsetLeft: left, offsetTop: top } = pluginIFrame
+  return { left, top }
 }
 
-export const moveIFrame = (x: number, y: number): void => {
+export const moveIFrame = (left: number, top: number): void => {
   const pluginIFrame = getIFrame()
 
-  const xMargin = 23
-  const yMargin = 20
-
-  let newX = x - xMargin
-  let newY = y - yMargin
-
   if (pluginIFrame !== undefined) {
-    newX = Math.max(0, newX)
-    newY = Math.max(getMinimumTop(), newY)
+    let newX = Math.max(0, left)
+    let newY = Math.max(getMinimumTop(), top)
     newX = Math.min(
       newX,
       parent.window.innerWidth - parseInt(pluginIFrame.style.width, 10)

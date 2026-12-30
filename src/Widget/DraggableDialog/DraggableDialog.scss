@@ -17,6 +17,11 @@
       border: 0;
       cursor: grab;
       padding: 0;
+      touch-action: none;
+
+      &:active {
+        cursor: grabbing;
+      }
     }
 
     .Title {
