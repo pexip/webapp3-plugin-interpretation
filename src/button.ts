@@ -1,4 +1,5 @@
 import { getPlugin } from './plugin'
+import { PluginError } from './PluginError'
 import { showSelectLanguageForm } from './forms'
 import type { Button, ToolbarButtonPayload } from '@pexip/plugin-api'
 import { getInterpretationContext } from './interpretationContext'
@@ -27,7 +28,7 @@ export const initializeButton = async (): Promise<void> => {
 
 export const setButtonActive = async (active: boolean): Promise<void> => {
   if (button === null) {
-    throw new Error('Button not initialized')
+    throw new PluginError('Button not initialized')
   }
   await button.update(
     Object.assign(buttonPayload, {

@@ -3,7 +3,7 @@
 
   .VolumeSlider {
     margin: 1em 0;
-    background-color: #E6E6E6;
+    background-color: #e6e6e6;
 
     &::-moz-range-thumb {
       border: 2px solid #989898;
@@ -21,7 +21,8 @@
     color: #777;
     font-size: 0.9em;
 
-    &.MainFloorSelected .MainFloorLabel, &.InterpreterSelected .InterpreterLabel {
+    &.MainFloorSelected .MainFloorLabel,
+    &.InterpreterSelected .InterpreterLabel {
       font-weight: 600;
       color: #333;
     }

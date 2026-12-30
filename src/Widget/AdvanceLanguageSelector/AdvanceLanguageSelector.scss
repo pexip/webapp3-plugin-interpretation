@@ -28,13 +28,13 @@
     label {
       color: inherit !important;
     }
-    >div>div {
+    > div > div {
       background-color: var(--select-light-background) !important;
     }
-    >div>div>div {
+    > div > div > div {
       color: var(--select-light-color);
     }
-    
+
     select:disabled {
       cursor: default;
     }
@@ -43,5 +43,4 @@
       display: none;
     }
   }
-
 }

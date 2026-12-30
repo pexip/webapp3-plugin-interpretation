@@ -1,6 +1,8 @@
 # State notification
 
-Each **interpreter** will notify his state to the rest of the participants through application messages. The Interpreter will send a JSON message with the following format:
+Each **interpreter** will notify his state to the rest of the participants
+through application messages. The Interpreter will send a JSON message with the
+following format:
 
 ```json
 {

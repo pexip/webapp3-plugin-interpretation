@@ -1,4 +1,5 @@
 import type { InfinityParticipant } from '@pexip/plugin-api'
+import { PluginError } from './PluginError'
 
 let user: InfinityParticipant | null = null
 
@@ -8,7 +9,7 @@ export const setUser = (participant: InfinityParticipant): void => {
 
 export const getUser = (): InfinityParticipant => {
   if (user === null) {
-    throw new Error('User not set')
+    throw new PluginError('User not set')
   }
   return user
 }
