@@ -28,8 +28,8 @@ project adheres to [Semantic Versioning](http://semver.org/).
 - Generate the development manifest and the configuration of each variant
   instead of using static files, and assign a different default port to each
   variant so they can run at the same time.
-- Require Node.js 22.19 or higher in the 22.x line, 24.x, or 26 and later, and
-  npm 10 or higher.
+- Require Node.js 22.22.2 or higher in the 22.x line, 24.15.0 or higher in the
+  24.x line, or 26 and later, and npm 10 or higher.
 - Replace Pino with a console logger that adds the plugin name as a prefix.
 - Migrate the tests from Jest to Vitest.
 - Check the types before creating the production build.

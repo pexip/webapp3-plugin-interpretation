@@ -500,7 +500,7 @@ steps:
 
   | NodeJS   | NPM     |
   | -------- | ------- |
-  | v22.19.0 | v10.0.0 |
+  | v22.22.2 | v10.0.0 |
 
 - Create a file `.env` in the root of the project with the following content:
 
