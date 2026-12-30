@@ -8,10 +8,12 @@ export const initializeIFrame = (): void => {
     style.display = 'block'
     style.margin = 'auto'
     style.border = '0'
-    style.top = '16px'
+    style.top = `${getMinimumTop()}px`
     style.right = '0'
     style.left = '0'
   }
+  keepBelowHeader()
+
   // Take out overflow from body
   const [body] = document.getElementsByTagName('body')
   body.style.overflow = 'hidden'
@@ -44,9 +46,8 @@ export const moveIFrame = (x: number, y: number): void => {
   let newY = y - yMargin
 
   if (pluginIFrame !== undefined) {
-    const minimum = 0
-    newX = Math.max(minimum, newX)
-    newY = Math.max(minimum, newY)
+    newX = Math.max(0, newX)
+    newY = Math.max(getMinimumTop(), newY)
     newX = Math.min(
       newX,
       parent.window.innerWidth - parseInt(pluginIFrame.style.width, 10)
@@ -61,6 +62,28 @@ export const moveIFrame = (x: number, y: number): void => {
     style.top = `${newY}px`
     style.right = 'inherit'
   }
+}
+
+// The header may render after the plugin loads, so keep the iframe below it
+const keepBelowHeader = (): void => {
+  const adjust = (): void => {
+    const pluginIFrame = getIFrame()
+    if (pluginIFrame === undefined) return
+    const minimumTop = getMinimumTop()
+    if (parseInt(pluginIFrame.style.top, 10) < minimumTop) {
+      pluginIFrame.style.top = `${minimumTop}px`
+    }
+  }
+  adjust()
+  const observer = new MutationObserver(adjust)
+  observer.observe(parent.document.body, { childList: true, subtree: true })
+  parent.window.addEventListener('resize', adjust)
+}
+
+// Keep the plugin below the Web App 3 header
+const getMinimumTop = (): number => {
+  const header = parent.document.querySelector('[data-testid="header-core"]')
+  return header !== null ? Math.ceil(header.getBoundingClientRect().bottom) : 0
 }
 
 const getIFrame = (): HTMLIFrameElement | undefined => {
