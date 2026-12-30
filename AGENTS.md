@@ -5,8 +5,9 @@
 - This repository contains a Webapp3 plugin built with TypeScript, Vite, and
   `@pexip/plugin-api`.
 - Keep changes reusable, and adapt implementations to the plugin requirements.
-- The plugin entry point is `src/index.ts`; its Vitest test is
-  `src/index.test.ts`. TypeScript uses strict checking (`tsconfig.json`).
+- The plugin entry point is `src/index.tsx`. Vitest tests are colocated with the
+  code they cover, e.g. `src/iframe.test.ts` and `src/App.test.tsx`. TypeScript
+  uses strict checking (`tsconfig.json`).
 - Root configuration files define Vite, ESLint, and Prettier settings.
   `.github/workflows/` contains the CI and release workflows.
 
@@ -28,7 +29,7 @@ For supported runtime versions, check the `engines` field in
 ## Change guidance
 
 - Keep plugin implementation in `src/` and add or update colocated `*.test.ts`
-  tests for behavior changes.
+  or `*.test.tsx` tests for behavior changes.
 - Preserve the existing TypeScript, ESLint, and Prettier conventions.
 - Run the relevant checks above; CI runs lint, formatting check, tests, and
   build.
