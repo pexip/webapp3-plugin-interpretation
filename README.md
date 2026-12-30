@@ -88,7 +88,7 @@ Here is an example of configuration:
 
 ```json
 {
-  "role": "webapp3-plugin-interpretation",
+  "role": "interpreter",
   "reusePin": true,
   "interpreter": {
     "allowChangeDirection": false
