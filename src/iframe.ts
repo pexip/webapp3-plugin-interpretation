@@ -1,25 +1,37 @@
-import iframeResizer from 'iframe-resizer'
+import { PluginError } from './PluginError'
 
 export const initializeIFrame = (): void => {
   const pluginIFrame = getIFrame()
-  if (pluginIFrame !== undefined) {
-    const { style } = pluginIFrame
-    style.position = 'absolute'
-    style.display = 'block'
-    style.margin = 'auto'
-    style.border = '0'
-    style.top = `${getMinimumTop()}px`
-    style.right = '0'
-    style.left = '0'
+  if (pluginIFrame === undefined) {
+    throw new PluginError('Plugin iframe not found')
   }
+  const { style } = pluginIFrame
+  style.position = 'absolute'
+  style.display = 'block'
+  style.margin = 'auto'
+  style.border = '0'
+  style.top = `${getMinimumTop()}px`
+  style.right = '0'
+  style.left = '0'
+  style.overflow = 'hidden'
   keepBelowHeader()
 
-  // Take out overflow from body
-  const [body] = document.getElementsByTagName('body')
+  const { body } = document
+  body.style.margin = '0'
   body.style.overflow = 'hidden'
+  body.style.height = 'auto'
+  document.documentElement.style.height = 'auto'
+  // Measure the content, not the iframe viewport, so it can also shrink.
+  body.style.width = 'max-content'
 
-  // eslint-disable-next-line @typescript-eslint/no-unsafe-type-assertion -- no-unsafe-argument
-  iframeResizer.iframeResizer({ sizeWidth: true }, pluginIFrame as HTMLElement)
+  const resize = (): void => {
+    const { width, height } = body.getBoundingClientRect()
+    style.width = `${Math.ceil(width)}px`
+    style.height = `${Math.ceil(height)}px`
+  }
+  const observer = new ResizeObserver(resize)
+  observer.observe(body, { box: 'border-box' })
+  resize()
 }
 
 export const toggleIFramePointerEvents = (enable: boolean): void => {
