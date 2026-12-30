@@ -88,8 +88,8 @@ const listener =
  * development uses public/config.json, which is also copied to production.
  *
  * Each language has its own audio conference, separate from the main room. They
- * are unrelated to the UI translations, which live in `locales/` and follow the
- * language selected in the web app.
+ * are unrelated to the UI translations, which live in `public/locales/` and
+ * follow the language selected in the web app.
  *
  * - `code`: suffix appended to the main conference alias to get the alias of the
  *   interpretation room, e.g. main room `01` + `0033` = `010033`. Infinity must
