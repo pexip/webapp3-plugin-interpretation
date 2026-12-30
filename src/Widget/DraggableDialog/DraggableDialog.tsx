@@ -1,4 +1,5 @@
-import React, { useRef } from 'react'
+import type React from 'react'
+import { useRef } from 'react'
 import { Box, BoxHeader, Icon, IconTypes, Tooltip } from '@pexip/components'
 import { getIFramePosition, moveIFrame } from '../../iframe'
 import { showDisconnectPrompt } from '../../prompts'
@@ -10,6 +11,7 @@ import './DraggableDialog.scss'
 
 const PRIMARY_BUTTON = 0
 const PRIMARY_BUTTON_PRESSED = 1
+const NO_DISTANCE = 0
 
 interface DragStart {
   left: number
@@ -74,7 +76,9 @@ export const DraggableDialog = (
         event.clientX - start.clientX,
         event.clientY - start.clientY
       )
-      if (screenDistance === 0 || clientDistance === 0) return
+      if (screenDistance === NO_DISTANCE || clientDistance === NO_DISTANCE) {
+        return
+      }
       start.scale = screenDistance / clientDistance
     }
     moveIFrame(start.left + x / start.scale, start.top + y / start.scale)

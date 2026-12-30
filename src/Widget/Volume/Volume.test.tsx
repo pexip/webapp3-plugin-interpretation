@@ -1,4 +1,3 @@
-import React from 'react'
 import { Volume } from './Volume'
 import { act, fireEvent, render, screen } from '@testing-library/react'
 import { beforeEach, describe, expect, it, vi } from 'vitest'

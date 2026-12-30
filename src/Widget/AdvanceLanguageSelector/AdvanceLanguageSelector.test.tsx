@@ -1,4 +1,3 @@
-import React from 'react'
 import { AdvanceLanguageSelector } from './AdvanceLanguageSelector'
 import { fireEvent, render, screen } from '@testing-library/react'
 import type { Language } from '../../types/Language'

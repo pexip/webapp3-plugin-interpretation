@@ -1,6 +1,7 @@
 /* eslint-disable max-lines -- we will disable this rule for now */
 /* eslint-disable max-nested-callbacks -- we need to nest more for the tests */
-import React from 'react'
+import type React from 'react'
+import type * as Utils from '../utils'
 import {
   InterpretationContextProvider,
   useInterpretationContext
@@ -146,7 +147,7 @@ vi.mock('@pexip/infinity', () => {
 
 const mockHashBase = '01234567890123456789'
 vi.mock('../utils', async (importOriginal) => {
-  const originalUtils = await importOriginal<typeof import('../utils')>()
+  const originalUtils = await importOriginal<typeof Utils>()
   return {
     ...originalUtils,
     pexHash: async (input: string): Promise<string> =>

@@ -1,4 +1,5 @@
-import React, { useEffect } from 'react'
+import type React from 'react'
+import { useEffect } from 'react'
 import { RangeSlider } from '@pexip/components'
 import { useInterpretationContext } from '../../InterpretationContext/InterpretationContext'
 import { useTranslation } from 'react-i18next'

@@ -1,4 +1,4 @@
-import React from 'react'
+import type React from 'react'
 import { getLanguageByCode, getLanguageOptions } from '../../language'
 import { Select } from '@pexip/components'
 import { useInterpretationContext } from '../../InterpretationContext/InterpretationContext'

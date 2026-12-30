@@ -1,4 +1,5 @@
-import React, { createContext, useContext, useMemo, useReducer } from 'react'
+import type React from 'react'
+import { createContext, useContext, useMemo, useReducer } from 'react'
 import type { InterpretationState } from './InterpretationState'
 import { Direction } from '../types/Direction'
 import type { Language } from '../types/Language'

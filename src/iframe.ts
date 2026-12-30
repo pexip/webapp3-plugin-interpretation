@@ -1,5 +1,8 @@
 import { PluginError } from './PluginError'
 
+const MINIMUM_LEFT = 0
+const NO_HEADER_HEIGHT = 0
+
 export const initializeIFrame = (): void => {
   const pluginIFrame = getIFrame()
   if (pluginIFrame === undefined) {
@@ -47,16 +50,14 @@ export const moveIFrame = (left: number, top: number): void => {
   const pluginIFrame = getIFrame()
 
   if (pluginIFrame !== undefined) {
-    let newX = Math.max(0, left)
-    let newY = Math.max(getMinimumTop(), top)
-    newX = Math.min(
-      newX,
+    const maximumLeft =
       parent.window.innerWidth - parseInt(pluginIFrame.style.width, 10)
-    )
-    newY = Math.min(
-      newY,
+    const maximumTop =
       parent.window.innerHeight - parseInt(pluginIFrame.style.height, 10)
-    )
+    // Apply the minimums last, so the drag handle is always reachable even if
+    // the dialog doesn't fit in the viewport
+    const newX = Math.max(MINIMUM_LEFT, Math.min(left, maximumLeft))
+    const newY = Math.max(getMinimumTop(), Math.min(top, maximumTop))
     const { style } = pluginIFrame
     style.position = 'absolute'
     style.left = `${newX}px`
@@ -88,10 +89,11 @@ const getMinimumTop = (): number => {
   const header = parent.document.querySelector<HTMLElement>(
     '[data-testid="header-core"]'
   )
-  let bottom = header?.offsetHeight ?? 0
+  let bottom = header?.offsetHeight ?? NO_HEADER_HEIGHT
   let element = header
   while (element !== null) {
     bottom += element.offsetTop
+    // eslint-disable-next-line @typescript-eslint/no-unsafe-type-assertion -- instanceof fails for elements of the parent window
     element = element.offsetParent as HTMLElement | null
   }
   return bottom

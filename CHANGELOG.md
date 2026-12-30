@@ -52,6 +52,8 @@ project adheres to [Semantic Versioning](http://semver.org/).
   back to the plugin itself while preserving automatic iframe sizing.
 - Keep the dialog below the header when it's moved while the header is hidden by
   inactivity.
+- Keep the drag button reachable when the dialog doesn't fit in the viewport.
+- Lint all the TypeScript files again, instead of only three of them.
 
 ## [1.2.0] 2026-02-18
 

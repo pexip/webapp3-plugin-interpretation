@@ -1,4 +1,4 @@
-import React from 'react'
+import type React from 'react'
 
 import { Role } from '../types/Role'
 import { Volume } from './Volume/Volume'
