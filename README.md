@@ -495,12 +495,11 @@ steps:
 
 ## Run for development
 
-- To be able to build the plugin, you need to comply with the following versions
-  or higher:
+- Supported runtime versions:
 
-  | NodeJS   | NPM     |
-  | -------- | ------- |
-  | v22.22.2 | v10.0.0 |
+  | Node.js                                  | npm |
+  | ---------------------------------------- | --- |
+  | 22.22.2+ (22.x), 24.15.0+ (24.x), or 26+ | 10+ |
 
 - Create a file `.env` in the root of the project with the following content:
 
