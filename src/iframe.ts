@@ -81,10 +81,20 @@ const keepBelowHeader = (): void => {
   parent.window.addEventListener('resize', adjust)
 }
 
-// Keep the plugin below the Web App 3 header
+// Keep the plugin below the Web App 3 header. After some inactivity, the web app
+// slides the header out of the screen with a transform. Use the layout position,
+// which ignores transforms, to keep its space reserved while it's hidden.
 const getMinimumTop = (): number => {
-  const header = parent.document.querySelector('[data-testid="header-core"]')
-  return header !== null ? Math.ceil(header.getBoundingClientRect().bottom) : 0
+  const header = parent.document.querySelector<HTMLElement>(
+    '[data-testid="header-core"]'
+  )
+  let bottom = header?.offsetHeight ?? 0
+  let element = header
+  while (element !== null) {
+    bottom += element.offsetTop
+    element = element.offsetParent as HTMLElement | null
+  }
+  return bottom
 }
 
 const getIFrame = (): HTMLIFrameElement | undefined => {

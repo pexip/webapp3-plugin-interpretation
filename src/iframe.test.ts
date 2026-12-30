@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import { initializeIFrame } from './iframe'
+import { initializeIFrame, moveIFrame } from './iframe'
 
 describe('initializeIFrame', () => {
   let iframe: HTMLIFrameElement
@@ -76,24 +76,50 @@ describe('initializeIFrame', () => {
     expect(iframe.style.height).toBe('0px')
   })
 
-  it('preserves placement below the header', () => {
-    const header = document.createElement('header')
-    header.dataset.testid = 'header-core'
-    document.body.append(header)
-    vi.spyOn(header, 'getBoundingClientRect').mockReturnValue(
-      new DOMRect(0, 0, 1000, 85.5)
-    )
+  describe('with the Web App 3 header', () => {
+    let container: HTMLElement
 
-    try {
+    beforeEach(() => {
+      container = document.createElement('div')
+      const header = document.createElement('header')
+      header.dataset.testid = 'header-core'
+      container.append(header)
+      document.body.append(container)
+      // jsdom doesn't implement layout
+      Object.defineProperties(container, { offsetTop: { value: 30 } })
+      Object.defineProperties(header, {
+        offsetHeight: { value: 55 },
+        offsetTop: { value: 0 },
+        offsetParent: { value: container }
+      })
+      // The header is hidden by inactivity, so it's displayed out of the screen
+      vi.spyOn(header, 'getBoundingClientRect').mockReturnValue(
+        new DOMRect(0, -55, 1000, 55)
+      )
+    })
+
+    afterEach(() => {
+      container.remove()
+    })
+
+    it('places the iframe below the header', () => {
       initializeIFrame()
 
-      expect(iframe.style.top).toBe('86px')
+      expect(iframe.style.top).toBe('85px')
       expect(iframe.style.position).toBe('absolute')
       expect(iframe.style.left).toBe('0px')
       expect(iframe.style.right).toBe('0px')
-    } finally {
-      header.remove()
-    }
+    })
+
+    it('does not move the iframe over the space of the hidden header', () => {
+      initializeIFrame()
+
+      moveIFrame(100, 200)
+      expect(iframe.style.top).toBe('200px')
+
+      moveIFrame(100, 0)
+      expect(iframe.style.top).toBe('85px')
+    })
   })
 
   it('reports a missing plugin iframe explicitly', () => {
