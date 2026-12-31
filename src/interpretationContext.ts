@@ -1,4 +1,5 @@
 import type { InterpretationContextType } from './InterpretationContext/InterpretationContext'
+import { PluginError } from './PluginError'
 
 let context: InterpretationContextType | null = null
 
@@ -10,7 +11,7 @@ export const setInterpretationContext = (
 
 export const getInterpretationContext = (): InterpretationContextType => {
   if (context === null) {
-    throw new Error('Interpretation context not set')
+    throw new PluginError('Interpretation context not set')
   }
   return context
 }

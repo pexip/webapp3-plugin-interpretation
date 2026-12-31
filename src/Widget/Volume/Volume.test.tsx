@@ -1,8 +1,8 @@
-import React from 'react'
 import { Volume } from './Volume'
 import { act, fireEvent, render, screen } from '@testing-library/react'
+import { beforeEach, describe, expect, it, vi } from 'vitest'
 
-jest.mock('@pexip/components', () => ({
+vi.mock('@pexip/components', () => ({
   RangeSlider: (props: { selectedValue: string; onChange: () => void }) => (
     <input
       type="number"
@@ -14,8 +14,8 @@ jest.mock('@pexip/components', () => ({
 }))
 
 let mockVolume = 50
-const mockChangeVolume = jest.fn()
-jest.mock('../../InterpretationContext/InterpretationContext', () => ({
+const mockChangeVolume = vi.fn()
+vi.mock('../../InterpretationContext/InterpretationContext', () => ({
   useInterpretationContext: () => ({
     changeVolume: (volume: number) => {
       mockChangeVolume(volume)

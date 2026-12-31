@@ -1,3 +1,5 @@
+import { PluginError } from './PluginError'
+
 let conferenceAlias: string | null = null
 
 export const setMainConferenceAlias = (alias: string): void => {
@@ -6,7 +8,7 @@ export const setMainConferenceAlias = (alias: string): void => {
 
 export const getMainConferenceAlias = (): string => {
   if (conferenceAlias === null) {
-    throw new Error('Conference alias not set')
+    throw new PluginError('Conference alias not set')
   }
   return conferenceAlias
 }

@@ -1,3 +1,5 @@
+import { vi } from 'vitest'
+
 export const testDevices = [
   {
     deviceId:
@@ -56,19 +58,19 @@ const [defaultAudioTrack] = testDevices
 class MediaStream {
   id = '1234'
   active = true
-  addTrack = jest.fn()
-  getTracks = jest.fn(() => [])
-  onaddtrack = jest.fn()
-  onremovetrack = jest.fn()
-  clone = jest.fn()
+  addTrack = vi.fn()
+  getTracks = vi.fn(() => [])
+  onaddtrack = vi.fn()
+  onremovetrack = vi.fn()
+  clone = vi.fn()
   // eslint-disable-next-line @typescript-eslint/no-unsafe-return, @typescript-eslint/no-unsafe-type-assertion, @typescript-eslint/no-explicit-any, @typescript-eslint/no-unsafe-member-access -- no-unsafe-argument
-  getAudioTracks = jest.fn(() => (window as any).currentAudioTracks)
-  getTrackById = jest.fn()
-  getVideoTracks = jest.fn()
-  removeTrack = jest.fn()
-  addEventListener = jest.fn()
-  removeEventListener = jest.fn()
-  dispatchEvent = jest.fn()
+  getAudioTracks = vi.fn(() => (window as any).currentAudioTracks)
+  getTrackById = vi.fn()
+  getVideoTracks = vi.fn()
+  removeTrack = vi.fn()
+  addEventListener = vi.fn()
+  removeEventListener = vi.fn()
+  dispatchEvent = vi.fn()
 }
 window.MediaStream = MediaStream
 

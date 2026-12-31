@@ -1,4 +1,4 @@
-import React from 'react'
+import type React from 'react'
 import { Select } from '@pexip/components'
 import { getLanguageOptions, getLanguageByCode } from '../../language'
 import { Direction } from '../../types/Direction'

@@ -2,20 +2,37 @@ import eslintConfigLove from 'eslint-config-love'
 import eslintConfigPrettier from 'eslint-config-prettier'
 
 export default [
-  eslintConfigLove,
+  {
+    ...eslintConfigLove,
+    files: ['**/*.ts', '**/*.tsx']
+  },
   eslintConfigPrettier,
   {
+    files: ['**/*.ts', '**/*.tsx'],
     rules: {
-      semi: ['error', 'never'],
-      'comma-dangle': ['error', 'never'],
       // The 'v' flag is not supported in Safari < 17 and breaks the plugin load
       'require-unicode-regexp': ['error', { requireFlag: 'u' }]
     }
   },
   {
-    files: ["**/*.tsx", "**/*.ts"],
+    files: ['vite.config.ts'],
+    rules: {
+      'no-console': ['error', { allow: ['error'] }]
+    }
   },
   {
-    ignores: ['dist', 'eslint.config.js', 'vite.config.ts', 'utils'],
+    files: ['src/logger.ts'],
+    rules: {
+      'no-console': 'off'
+    }
+  },
+  {
+    files: ['src/index.tsx'],
+    rules: {
+      '@typescript-eslint/prefer-destructuring': 'off'
+    }
+  },
+  {
+    ignores: ['dist', 'eslint.config.js']
   }
 ]

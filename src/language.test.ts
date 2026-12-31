@@ -1,6 +1,7 @@
 import { getLanguageByCode, getLanguageOptions } from './language'
+import { describe, expect, it, vi } from 'vitest'
 
-jest.mock('./config', () => ({
+vi.mock('./config', () => ({
   config: {
     languages: [
       {
@@ -18,7 +19,7 @@ jest.mock('./config', () => ({
 const mockUser = {
   rawData: {}
 }
-jest.mock('./user', () => ({
+vi.mock('./user', () => ({
   getUser: () => mockUser
 }))
 

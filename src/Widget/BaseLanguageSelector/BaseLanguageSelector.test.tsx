@@ -1,9 +1,9 @@
-import React from 'react'
 import { BaseLanguageSelector } from './BaseLanguageSelector'
 import { fireEvent, render, screen } from '@testing-library/react'
 import type { Language } from '../../types/Language'
+import { describe, expect, it, vi } from 'vitest'
 
-jest.mock('@pexip/components', () => ({
+vi.mock('@pexip/components', () => ({
   Select: (props: {
     isDisabled: boolean
     isFullWidth: boolean
@@ -34,8 +34,8 @@ const spanish: Language = {
 const CALLED_ONCE = 1
 
 const mockLanguage = spanish
-const mockChangeLanguage = jest.fn()
-jest.mock('../../InterpretationContext/InterpretationContext', () => ({
+const mockChangeLanguage = vi.fn()
+vi.mock('../../InterpretationContext/InterpretationContext', () => ({
   useInterpretationContext: () => ({
     changeLanguage: (language: Language) => {
       mockChangeLanguage(language)
@@ -46,7 +46,7 @@ jest.mock('../../InterpretationContext/InterpretationContext', () => ({
   })
 }))
 
-jest.mock('../../config', () => ({
+vi.mock('../../config', () => ({
   config: {
     languages: [
       {
@@ -61,7 +61,7 @@ jest.mock('../../config', () => ({
   }
 }))
 
-jest.mock('../../user', () => ({
+vi.mock('../../user', () => ({
   getUser: () => ({
     rawData: {}
   })

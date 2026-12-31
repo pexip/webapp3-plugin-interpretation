@@ -1,4 +1,5 @@
-import React, { createContext, useContext, useMemo, useReducer } from 'react'
+import type React from 'react'
+import { createContext, useContext, useMemo, useReducer } from 'react'
 import type { InterpretationState } from './InterpretationState'
 import { Direction } from '../types/Direction'
 import type { Language } from '../types/Language'
@@ -24,6 +25,7 @@ import { MainRoom } from '../main-room'
 import { setButtonActive } from '../button'
 import { logger } from '../logger'
 import { capitalizeFirstLetter, pexHash } from '../utils'
+import { PluginError } from '../PluginError'
 
 const batchScheduleTimeoutMS = 500
 const batchBufferSize = 10
@@ -396,7 +398,7 @@ export const InterpretationContextProvider = (props: {
 export const useInterpretationContext = (): InterpretationContextType => {
   const interpretationContext = useContext(InterpretationContext)
   if (interpretationContext === null) {
-    throw new Error(
+    throw new PluginError(
       'useInterpretationContext has to be used within <InterpretationContext.Provider>'
     )
   }

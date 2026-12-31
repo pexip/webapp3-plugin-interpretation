@@ -1,4 +1,5 @@
 import type { Plugin } from '@pexip/plugin-api'
+import { PluginError } from './PluginError'
 
 let pluginInstance: Plugin | null = null
 
@@ -8,7 +9,7 @@ export const setPlugin = (plugin: Plugin): void => {
 
 export const getPlugin = (): Plugin => {
   if (pluginInstance === null) {
-    throw new Error('Plugin not set')
+    throw new PluginError('Plugin not set')
   }
   return pluginInstance
 }
